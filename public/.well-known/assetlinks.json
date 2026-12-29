@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.visionboard.mobile",
+      "sha256_cert_fingerprints": ["8C:21:BB:0B:53:19:FB:A7:14:78:65:14:BC:40:AC:40:E1:92:E4:E8:49:80:E0:74:52:3A:09:20:C9:1F:73:2A"]
+    }
+  }
+]

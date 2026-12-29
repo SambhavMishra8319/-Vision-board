@@ -70,6 +70,7 @@ src/app          routes, layouts, API handlers
 src/features     one folder per module: UI, schemas, queries, server actions
 src/components   shared and shadcn/ui components
 src/lib          Supabase clients, auth, dates, validation, AI provider
+android          Android app wrapper
 supabase         local config and SQL migrations
 tests            unit, integration, e2e
 ```
@@ -79,6 +80,7 @@ tests            unit, integration, e2e
 - [Architecture](docs/ARCHITECTURE.md)
 - [Database and security](docs/DATABASE.md)
 - [Deployment](docs/DEPLOYMENT.md)
+- [Android app](docs/ANDROID.md)
 - [Testing](docs/TESTING.md)
 
 ## Known limits
