@@ -56,7 +56,7 @@ export default async function TasksPage({ searchParams }: PageProps<"/tasks">) {
           }
         />
       </PageHeader>
-      <nav aria-label="Task views" className="mb-5 flex gap-1 overflow-x-auto border-b">
+      <nav aria-label="Task views" className="mb-5 flex gap-1 overflow-x-auto overflow-y-hidden border-b [scrollbar-width:none]">
         {TASK_VIEWS.map((v) => (
           <Link
             key={v}

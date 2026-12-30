@@ -49,3 +49,6 @@ supabase/.branches/
 /test-results/
 /playwright-report/
 /tests/e2e/.auth/
+
+# built android app
+/*.apk

@@ -13,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  // Shrink the page when the on-screen keyboard opens, so dialogs stay scrollable above it.
+  interactiveWidget: "resizes-content",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f8f7f3" },
     { media: "(prefers-color-scheme: dark)", color: "#161715" },

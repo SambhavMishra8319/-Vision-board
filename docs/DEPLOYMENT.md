@@ -1,6 +1,8 @@
 # Deployment
 
-This has not been deployed yet. These steps assume Supabase for the backend and Vercel for the app; any Node.js 22+ host that runs `next start` also works.
+The app runs at https://vision-board-wine.vercel.app (Vercel, Mumbai) with a Supabase project in the same region. Pushing to GitHub does not deploy; run `npx vercel deploy --prod`.
+
+To set up another copy, use Supabase for the backend and Vercel for the app; any Node.js 22+ host that runs `next start` also works.
 
 ## 1. Supabase
 
@@ -9,12 +11,12 @@ This has not been deployed yet. These steps assume Supabase for the backend and 
    ```bash
    npx supabase login
    npx supabase link --project-ref YOUR_PROJECT_REF
-   npx supabase db push
+   npx supabase db push --remote
    ```
    Do not run `supabase config push`: `supabase/config.jsonc` contains local-only values.
 3. In **Authentication > URL Configuration**, set the Site URL to your domain and add `https://YOUR_DOMAIN/**` to the redirect URLs.
 4. Keep email confirmation on, and set the minimum password length to 8.
-5. Configure your own SMTP server. Supabase's built-in email is heavily rate limited and not meant for production.
+5. Configure your own SMTP server. Supabase's built-in email is heavily rate limited and only delivers to members of your Supabase organization, so without SMTP other people can't confirm a signup or reset a password. Until then, add them under **Authentication > Users > Add user** with **Auto Confirm User** on.
 
 Email links must be opened in the browser where the request was made. To support other devices, change the email templates to link to
 `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email&next=/onboarding` (for password reset: `type=recovery` and `next=/reset-password`). The callback route already accepts this form.

@@ -92,3 +92,20 @@ test("forms can't lose input or leak a password before the page is interactive",
   await expect(page.locator("form")).toHaveAttribute("method", "post");
   await context.close();
 });
+
+test("a device still signed in to a deleted account gets the login page, not a redirect loop", async ({ page }) => {
+  const gone = await createAccount("Gone");
+  const other = await createAccount("Still here");
+  await login(page, gone);
+  await removeAccount(gone.id);
+
+  await page.goto("/dashboard");
+  await expect(page).toHaveURL(/\/login/);
+  await expect(page.getByRole("heading", { name: "Welcome back" })).toBeVisible();
+
+  await login(page, other);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Still");
+  await page.goto("/login");
+  await expect(page).toHaveURL(/\/dashboard/);
+  await removeAccount(other.id);
+});

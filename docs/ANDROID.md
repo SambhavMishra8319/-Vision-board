@@ -8,7 +8,7 @@ Needs JDK 17+ and the Android SDK (platform 36).
 
 ```bash
 cd android
-./gradlew assembleRelease -PsiteHost=your-site.vercel.app
+./gradlew assembleRelease -PsiteHost=vision-board-wine.vercel.app
 # app/build/outputs/apk/release/app-release.apk
 ```
 

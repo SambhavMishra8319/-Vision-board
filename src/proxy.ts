@@ -45,7 +45,12 @@ export async function proxy(request: NextRequest) {
   if (!signedIn && isProtectedPath(pathname)) {
     return redirectTo("/login", { next: pathname + search });
   }
-  if (signedIn && isGuestOnlyPath(pathname)) return redirectTo("/dashboard");
+  if (signedIn && isGuestOnlyPath(pathname)) {
+    // A valid token can outlive its account. Pages send those visitors to
+    // /login, so ask the auth server before sending them back again.
+    const { data: verified } = await supabase.auth.getUser();
+    if (verified.user) return redirectTo("/dashboard");
+  }
   return response;
 }
 
